@@ -8,11 +8,55 @@
  *          semantic search index builder.
  */
 
-import type { Project } from "@/types/project";
+import type { Project, ProjectCategory } from "@/types/project";
+
+/** Filter order on the /projects list. */
+export const projectCategories: ProjectCategory[] = ["AI / ML", "Full Stack", "Security", "Cloud"];
 
 export const projects: Project[] = [
   {
+    slug: "proxeneta",
+    categories: ["AI / ML", "Full Stack"],
+    title: "Proxeneta — AI Car Deal Negotiation Agent",
+    description:
+      "AI agent being built to collect and negotiate new-car quotes from US dealers over email, then rank deals by true out-the-door price.",
+    longDescription:
+      "A buyer describes the car they want and the agent contacts dealers by email from a masked identity, normalizes quotes into a comparable out-the-door price and flags fees. The backend is a FastAPI modular monolith with Temporal workflows, and the buyer app is built with Next.js. Quote totals, fee flags and ranking are computed without a language model. Development is ongoing.",
+    tags: ["Python", "FastAPI", "Temporal", "Next.js", "PostgreSQL", "Redis", "LLM", "Docker"],
+    featured: true,
+    status: "in-progress",
+    publishedAt: "2026-09-29",
+  },
+  {
+    slug: "parkspot",
+    categories: ["Full Stack"],
+    title: "ParkSpot — Hourly Parking Marketplace",
+    description:
+      "Mobile-first web app for renting out private parking spaces by the hour, with map discovery, booking and directions.",
+    longDescription:
+      "ParkSpot lets people list a private parking space and lets drivers find it on a map, book it and navigate to it. It is built with Next.js on Supabase (Postgres with PostGIS, Auth and Storage) and Google Maps. Razorpay checkout is integrated for test mode only, and the demo can run without payments.",
+    tags: ["Next.js", "TypeScript", "Supabase", "PostGIS", "Google Maps", "Razorpay"],
+    featured: true,
+    status: "in-progress",
+    publishedAt: "2026-11-28",
+  },
+  {
+    slug: "arview",
+    categories: ["AI / ML", "Full Stack"],
+    title: "Arview — Journal Review Automation",
+    description:
+      "Workflow system for journal submissions with a SPECTER2 scope check, editor approvals and a reviewer portal.",
+    longDescription:
+      "Authors upload a manuscript, a scope check combines SPECTER2 similarity with text rules for paper type, and editors approve, override or re-run each stage with an audit log. Reviewers accept and complete assignments in their own portal. The project is in progress: plagiarism checks, classification and email invitations are currently simulated.",
+    tags: ["Python", "FastAPI", "React", "TypeScript", "SPECTER2", "Playwright"],
+    githubUrl: "https://github.com/JohnJomi/Arview",
+    featured: true,
+    status: "in-progress",
+    publishedAt: "2026-11-06",
+  },
+  {
     slug: "eventra",
+    categories: ["AI / ML", "Full Stack"],
     title: "Eventra — Intelligent Event Management Platform",
     description:
       "Enterprise-grade platform that automates the full lifecycle of complex events, from ticketing and payments to AI-assisted matchmaking and attendee communication.",
@@ -46,6 +90,7 @@ export const projects: Project[] = [
   },
   {
     slug: "tycoon-2fa-detection",
+    categories: ["Security", "AI / ML"],
     title: "Tycoon 2FA — AiTM Phishing Detection",
     description:
       "Research prototype that detects Tycoon 2FA and adversary-in-the-middle phishing email by combining four independent detection layers into a single explainable risk verdict.",
@@ -77,6 +122,7 @@ export const projects: Project[] = [
   },
   {
     slug: "skin-ai-bot",
+    categories: ["AI / ML", "Full Stack"],
     title: "SkinAIBot — Medical AI Diagnosis Platform",
     description:
       "Medical AI platform for skin disease diagnosis and analysis, built on a separated two-team architecture that splits the full-stack application from the AI/ML service.",
@@ -110,6 +156,7 @@ export const projects: Project[] = [
   },
   {
     slug: "zeroproof",
+    categories: ["Security", "Full Stack"],
     title: "ZeroProof — Zero-Knowledge Authentication",
     description:
       "Web-based zero-knowledge proof system that lets a user prove knowledge of a secret to a server without the secret, or anything derived from it, ever crossing the network.",
@@ -124,6 +171,7 @@ export const projects: Project[] = [
   },
   {
     slug: "gnn-credit-card-fraud-detection",
+    categories: ["AI / ML", "Full Stack", "Security"],
     title: "FraudGraph — Credit Card Fraud Detection with GNNs",
     description:
       "Full-stack fraud detection system that models card transactions as a graph and classifies them with a Graph Convolutional Network, served through FastAPI and explored in a React dashboard.",
@@ -140,7 +188,8 @@ export const projects: Project[] = [
       "Neighbour Highlighting",
       "Live Model Metrics",
     ],
-    githubUrl: "https://github.com/JohnJomi/Credit-Card-Fraud-Detection-using-Graph-Neural-Networks",
+    githubUrl:
+      "https://github.com/JohnJomi/Credit-Card-Fraud-Detection-using-Graph-Neural-Networks",
     caseStudyUrl: "",
     featured: true,
     status: "completed",
@@ -148,6 +197,7 @@ export const projects: Project[] = [
   },
   {
     slug: "tomato-freshness-xai",
+    categories: ["AI / ML", "Full Stack"],
     title: "Tomato Freshness Classification with Explainable AI",
     description:
       "Full-stack ML system that classifies tomato freshness from gas-sensor and environmental readings and explains every prediction with feature importance, LIME and SHAP.",
@@ -172,6 +222,7 @@ export const projects: Project[] = [
   },
   {
     slug: "spotify-music-recommendation-system",
+    categories: ["AI / ML", "Full Stack"],
     title: "Music Recommender — AI-Powered Spotify Recommendations",
     description:
       "Full-stack application that authenticates users through Spotify OAuth, surfaces their top tracks and artists, and generates personalized song recommendations with Google Gemini.",
@@ -196,6 +247,7 @@ export const projects: Project[] = [
   },
   {
     slug: "ieee-student-branch-erp",
+    categories: ["Full Stack", "Cloud"],
     title: "IEEE Student Branch ERP",
     description:
       "A full-scale enterprise resource planning platform built for IEEE Student Branch operations. The system streamlines society management, finance, event coordination, announcements, authentication, cloud storage, and AI-assisted workflows into a single platform.",
@@ -221,6 +273,7 @@ export const projects: Project[] = [
   },
   {
     slug: "health-assist",
+    categories: ["AI / ML", "Full Stack"],
     title: "HealthAssist — Health Information Navigator",
     description:
       "Conversational assistant that helps users prepare for a doctor's appointment by organizing symptoms, flagging high-risk situations for escalation, and formulating questions to ask.",
@@ -234,21 +287,8 @@ export const projects: Project[] = [
     publishedAt: "2026-09-05",
   },
   {
-    slug: "support-desk",
-    title: "SupportDesk — Ticket Management System",
-    description:
-      "Full-stack MERN support ticket platform with assignment workflows, customizable statuses, priority levels, department routing, internal notes, ticket merging and audit history.",
-    longDescription:
-      "A comprehensive customer support system built on MongoDB, Express, React and Node.js. Beyond CRUD, it covers agent assignment, configurable ticket statuses, four priority levels, department-based organization, private internal notes, duplicate ticket merging, and a full change history for every ticket, alongside performance tracking for service-quality reporting.",
-    tags: ["React", "Node.js", "Express", "MongoDB", "JavaScript", "REST API"],
-    githubUrl: "https://github.com/JohnJomi/SupportDesk-",
-    caseStudyUrl: "",
-    featured: false,
-    status: "completed",
-    publishedAt: "2026-09-09",
-  },
-  {
     slug: "email-ai-classifier",
+    categories: ["AI / ML"],
     title: "Email AI Classifier",
     description:
       "Gmail classification system that uses Google Apps Script and Gemini batch inference to apply hierarchical labels automatically, surfaced through a companion Safari extension.",
@@ -262,30 +302,8 @@ export const projects: Project[] = [
     publishedAt: "2026-03-30",
   },
   {
-    slug: "email-form-collector",
-    title: "Email Form Collector",
-    description:
-      "Form builder that sends surveys through a connected Gmail account via OAuth and collects responses on an authenticated dashboard, with encrypted credentials and rate limiting.",
-    longDescription:
-      "A FastAPI and SQLAlchemy backend with Alembic migrations handles users, forms, fields, campaigns and responses. Security is first-class: password hashing, JWT sessions, encrypted stored credentials, CSRF protection, a sliding-window rate limiter, and server-side answer validation and sanitization. Gmail OAuth drives delivery through a responsive HTML email template, with public unauthenticated endpoints for respondents and a React, TypeScript and Tailwind frontend for the owner. Covered by a 35-test pytest suite.",
-    tags: [
-      "Python",
-      "FastAPI",
-      "SQLAlchemy",
-      "Alembic",
-      "React",
-      "TypeScript",
-      "OAuth 2.0",
-      "Pytest",
-    ],
-    githubUrl: "https://github.com/JohnJomi/PhishingForm",
-    caseStudyUrl: "",
-    featured: false,
-    status: "completed",
-    publishedAt: "2026-09-10",
-  },
-  {
     slug: "learnsmart",
+    categories: ["AI / ML", "Full Stack"],
     title: "LearnSmart — AI Learning Platform",
     description:
       "Production-oriented AI learning platform built as a NestJS modular monolith, spanning auth, documents, courses, lessons, quizzes, AI generation and progress tracking.",
@@ -300,6 +318,7 @@ export const projects: Project[] = [
   },
   {
     slug: "nasa-seismic-noise-filtering-system",
+    categories: [],
     title: "NASA Seismic Noise Filtering System",
     description:
       "Scientific computing application that retrieves, processes and filters seismic recordings from NASA's IRIS dataset, with specialized support for Martian data from the InSight mission.",
@@ -321,6 +340,7 @@ export const projects: Project[] = [
   },
   {
     slug: "hrm-research-repository",
+    categories: ["AI / ML"],
     title: "HRM Research Engineering",
     description:
       "Independent research and engineering work on the Hierarchical Reasoning Model, porting the reference implementation to Apple Silicon and hardening its evaluation pipeline.",
@@ -332,33 +352,6 @@ export const projects: Project[] = [
     featured: false,
     status: "completed",
     publishedAt: "2026-05-04",
-  },
-  {
-    slug: "stock-price-prediction",
-    title: "Stock Price Prediction with Random Forest",
-    description:
-      "Regression model that predicts stock closing prices from historical Yahoo Finance data using Random Forest, evaluated with MAE, MSE and R² against actual prices.",
-    longDescription:
-      "The workflow covers data preprocessing of Yahoo Finance historical market data, feature engineering over Open, High, Low and Volume, Random Forest Regression training, prediction of the closing price, quantitative evaluation with MAE, MSE and R², and visualization of actual against predicted price series.",
-    tags: ["Python", "Scikit-learn", "Random Forest", "Machine Learning", "Jupyter", "Finance"],
-    githubUrl: "https://github.com/JohnJomi/Stock-Price-Prediction-using-Random-Forest-Regression",
-    caseStudyUrl: "",
-    featured: false,
-    status: "completed",
-    publishedAt: "2026-03-12",
-  },
-  {
-    slug: "ai-chatbot",
-    title: "AI Chatbot",
-    description:
-      "Conversational AI assistant built using modern language models and prompt engineering techniques to provide intelligent responses and workflow assistance.",
-    tags: ["OpenAI API", "Next.js", "Node.js", "LLM", "Prompt Engineering"],
-    githubUrl: "https://github.com/JohnJomi/Chatbot2",
-    caseStudyUrl: "",
-    liveUrl: "",
-    featured: false,
-    status: "in-progress",
-    publishedAt: "2025-12-25",
   },
 ];
 
