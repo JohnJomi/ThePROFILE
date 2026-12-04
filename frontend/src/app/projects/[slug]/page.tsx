@@ -75,6 +75,19 @@ export default async function ProjectCaseStudyPage({ params }: PageProps) {
             <span>Case Study</span>
           </div>
 
+          {project.categories.length > 0 && (
+            <ul aria-label="Categories" className="flex flex-wrap gap-2">
+              {project.categories.map((category) => (
+                <li
+                  key={category}
+                  className="border border-border-hairline px-3 py-1 text-xs text-text-primary/85"
+                >
+                  {category}
+                </li>
+              ))}
+            </ul>
+          )}
+
           <ProjectTitle title={project.title} />
 
           <p className="max-w-3xl text-base leading-8 text-text-primary/85 md:text-lg">

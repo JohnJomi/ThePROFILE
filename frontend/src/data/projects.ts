@@ -8,11 +8,15 @@
  *          semantic search index builder.
  */
 
-import type { Project } from "@/types/project";
+import type { Project, ProjectCategory } from "@/types/project";
+
+/** Filter order on the /projects list. */
+export const projectCategories: ProjectCategory[] = ["AI / ML", "Full Stack", "Security", "Cloud"];
 
 export const projects: Project[] = [
   {
     slug: "eventra",
+    categories: ["AI / ML", "Full Stack"],
     title: "Eventra — Intelligent Event Management Platform",
     description:
       "Enterprise-grade platform that automates the full lifecycle of complex events, from ticketing and payments to AI-assisted matchmaking and attendee communication.",
@@ -46,6 +50,7 @@ export const projects: Project[] = [
   },
   {
     slug: "tycoon-2fa-detection",
+    categories: ["Security", "AI / ML"],
     title: "Tycoon 2FA — AiTM Phishing Detection",
     description:
       "Research prototype that detects Tycoon 2FA and adversary-in-the-middle phishing email by combining four independent detection layers into a single explainable risk verdict.",
@@ -77,6 +82,7 @@ export const projects: Project[] = [
   },
   {
     slug: "skin-ai-bot",
+    categories: ["AI / ML", "Full Stack"],
     title: "SkinAIBot — Medical AI Diagnosis Platform",
     description:
       "Medical AI platform for skin disease diagnosis and analysis, built on a separated two-team architecture that splits the full-stack application from the AI/ML service.",
@@ -110,6 +116,7 @@ export const projects: Project[] = [
   },
   {
     slug: "zeroproof",
+    categories: ["Security", "Full Stack"],
     title: "ZeroProof — Zero-Knowledge Authentication",
     description:
       "Web-based zero-knowledge proof system that lets a user prove knowledge of a secret to a server without the secret, or anything derived from it, ever crossing the network.",
@@ -124,6 +131,7 @@ export const projects: Project[] = [
   },
   {
     slug: "gnn-credit-card-fraud-detection",
+    categories: ["AI / ML", "Full Stack", "Security"],
     title: "FraudGraph — Credit Card Fraud Detection with GNNs",
     description:
       "Full-stack fraud detection system that models card transactions as a graph and classifies them with a Graph Convolutional Network, served through FastAPI and explored in a React dashboard.",
@@ -140,7 +148,8 @@ export const projects: Project[] = [
       "Neighbour Highlighting",
       "Live Model Metrics",
     ],
-    githubUrl: "https://github.com/JohnJomi/Credit-Card-Fraud-Detection-using-Graph-Neural-Networks",
+    githubUrl:
+      "https://github.com/JohnJomi/Credit-Card-Fraud-Detection-using-Graph-Neural-Networks",
     caseStudyUrl: "",
     featured: true,
     status: "completed",
@@ -148,6 +157,7 @@ export const projects: Project[] = [
   },
   {
     slug: "tomato-freshness-xai",
+    categories: ["AI / ML", "Full Stack"],
     title: "Tomato Freshness Classification with Explainable AI",
     description:
       "Full-stack ML system that classifies tomato freshness from gas-sensor and environmental readings and explains every prediction with feature importance, LIME and SHAP.",
@@ -172,6 +182,7 @@ export const projects: Project[] = [
   },
   {
     slug: "spotify-music-recommendation-system",
+    categories: ["AI / ML", "Full Stack"],
     title: "Music Recommender — AI-Powered Spotify Recommendations",
     description:
       "Full-stack application that authenticates users through Spotify OAuth, surfaces their top tracks and artists, and generates personalized song recommendations with Google Gemini.",
@@ -196,6 +207,7 @@ export const projects: Project[] = [
   },
   {
     slug: "ieee-student-branch-erp",
+    categories: ["Full Stack", "Cloud"],
     title: "IEEE Student Branch ERP",
     description:
       "A full-scale enterprise resource planning platform built for IEEE Student Branch operations. The system streamlines society management, finance, event coordination, announcements, authentication, cloud storage, and AI-assisted workflows into a single platform.",
@@ -221,6 +233,7 @@ export const projects: Project[] = [
   },
   {
     slug: "health-assist",
+    categories: ["AI / ML", "Full Stack"],
     title: "HealthAssist — Health Information Navigator",
     description:
       "Conversational assistant that helps users prepare for a doctor's appointment by organizing symptoms, flagging high-risk situations for escalation, and formulating questions to ask.",
@@ -235,6 +248,7 @@ export const projects: Project[] = [
   },
   {
     slug: "support-desk",
+    categories: ["Full Stack"],
     title: "SupportDesk — Ticket Management System",
     description:
       "Full-stack MERN support ticket platform with assignment workflows, customizable statuses, priority levels, department routing, internal notes, ticket merging and audit history.",
@@ -249,6 +263,7 @@ export const projects: Project[] = [
   },
   {
     slug: "email-ai-classifier",
+    categories: ["AI / ML"],
     title: "Email AI Classifier",
     description:
       "Gmail classification system that uses Google Apps Script and Gemini batch inference to apply hierarchical labels automatically, surfaced through a companion Safari extension.",
@@ -263,6 +278,7 @@ export const projects: Project[] = [
   },
   {
     slug: "email-form-collector",
+    categories: ["Full Stack"],
     title: "Email Form Collector",
     description:
       "Form builder that sends surveys through a connected Gmail account via OAuth and collects responses on an authenticated dashboard, with encrypted credentials and rate limiting.",
@@ -286,6 +302,7 @@ export const projects: Project[] = [
   },
   {
     slug: "learnsmart",
+    categories: ["AI / ML", "Full Stack"],
     title: "LearnSmart — AI Learning Platform",
     description:
       "Production-oriented AI learning platform built as a NestJS modular monolith, spanning auth, documents, courses, lessons, quizzes, AI generation and progress tracking.",
@@ -300,6 +317,7 @@ export const projects: Project[] = [
   },
   {
     slug: "nasa-seismic-noise-filtering-system",
+    categories: [],
     title: "NASA Seismic Noise Filtering System",
     description:
       "Scientific computing application that retrieves, processes and filters seismic recordings from NASA's IRIS dataset, with specialized support for Martian data from the InSight mission.",
@@ -321,6 +339,7 @@ export const projects: Project[] = [
   },
   {
     slug: "hrm-research-repository",
+    categories: ["AI / ML"],
     title: "HRM Research Engineering",
     description:
       "Independent research and engineering work on the Hierarchical Reasoning Model, porting the reference implementation to Apple Silicon and hardening its evaluation pipeline.",
@@ -335,6 +354,7 @@ export const projects: Project[] = [
   },
   {
     slug: "stock-price-prediction",
+    categories: ["AI / ML"],
     title: "Stock Price Prediction with Random Forest",
     description:
       "Regression model that predicts stock closing prices from historical Yahoo Finance data using Random Forest, evaluated with MAE, MSE and R² against actual prices.",
@@ -349,6 +369,7 @@ export const projects: Project[] = [
   },
   {
     slug: "ai-chatbot",
+    categories: ["AI / ML"],
     title: "AI Chatbot",
     description:
       "Conversational AI assistant built using modern language models and prompt engineering techniques to provide intelligent responses and workflow assistance.",

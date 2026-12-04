@@ -7,6 +7,9 @@
 
 export type ProjectStatus = "completed" | "in-progress" | "archived";
 
+/** Broad area shown as a filterable tag on the /projects list. */
+export type ProjectCategory = "AI / ML" | "Full Stack" | "Security" | "Cloud";
+
 /** A single body block on a project case-study page. */
 export interface CaseStudySection {
   heading: string;
@@ -48,6 +51,8 @@ export interface Project {
   longDescription?: string;
   /** Ordered list of technology names. */
   tags: string[];
+  /** Broad areas for the /projects list filter. May be empty. */
+  categories: ProjectCategory[];
   /** Headline capabilities listed on the large showcase block. */
   highlights?: string[];
   /** Path relative to /public or absolute CDN URL. */
