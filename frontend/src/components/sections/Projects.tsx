@@ -3,12 +3,29 @@ import { ProjectList } from "@/components/sections/ProjectList";
 import { projects } from "@/data/projects";
 import type { Project } from "@/types/project";
 
-/** Slugs listed first, in display order. The rest follow in data order. */
-const leadSlugs = ["ieee-student-branch-erp", "eventra", "tycoon-2fa-detection", "skin-ai-bot"];
+/** Default display order, most attention-grabbing first. Unlisted projects go last. */
+const displayOrder = [
+  "proxeneta",
+  "parkspot",
+  "tycoon-2fa-detection",
+  "hrm-research-repository",
+  "arview",
+  "zeroproof",
+  "gnn-credit-card-fraud-detection",
+  "nasa-seismic-noise-filtering-system",
+  "skin-ai-bot",
+  "eventra",
+  "tomato-freshness-xai",
+  "learnsmart",
+  "spotify-music-recommendation-system",
+  "health-assist",
+  "ieee-student-branch-erp",
+  "email-ai-classifier",
+];
 
 function rank(project: Project): number {
-  const index = leadSlugs.indexOf(project.slug);
-  return index === -1 ? leadSlugs.length : index;
+  const index = displayOrder.indexOf(project.slug);
+  return index === -1 ? displayOrder.length : index;
 }
 
 export function Projects() {

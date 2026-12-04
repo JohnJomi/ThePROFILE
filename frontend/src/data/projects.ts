@@ -15,6 +15,46 @@ export const projectCategories: ProjectCategory[] = ["AI / ML", "Full Stack", "S
 
 export const projects: Project[] = [
   {
+    slug: "proxeneta",
+    categories: ["AI / ML", "Full Stack"],
+    title: "Proxeneta — AI Car Deal Negotiation Agent",
+    description:
+      "AI agent being built to collect and negotiate new-car quotes from US dealers over email, then rank deals by true out-the-door price.",
+    longDescription:
+      "A buyer describes the car they want and the agent contacts dealers by email from a masked identity, normalizes quotes into a comparable out-the-door price and flags fees. The backend is a FastAPI modular monolith with Temporal workflows, and the buyer app is built with Next.js. Quote totals, fee flags and ranking are computed without a language model. Development is ongoing.",
+    tags: ["Python", "FastAPI", "Temporal", "Next.js", "PostgreSQL", "Redis", "LLM", "Docker"],
+    featured: true,
+    status: "in-progress",
+    publishedAt: "2026-09-29",
+  },
+  {
+    slug: "parkspot",
+    categories: ["Full Stack"],
+    title: "ParkSpot — Hourly Parking Marketplace",
+    description:
+      "Mobile-first web app for renting out private parking spaces by the hour, with map discovery, booking and directions.",
+    longDescription:
+      "ParkSpot lets people list a private parking space and lets drivers find it on a map, book it and navigate to it. It is built with Next.js on Supabase (Postgres with PostGIS, Auth and Storage) and Google Maps. Razorpay checkout is integrated for test mode only, and the demo can run without payments.",
+    tags: ["Next.js", "TypeScript", "Supabase", "PostGIS", "Google Maps", "Razorpay"],
+    featured: true,
+    status: "in-progress",
+    publishedAt: "2026-11-28",
+  },
+  {
+    slug: "arview",
+    categories: ["AI / ML", "Full Stack"],
+    title: "Arview — Journal Review Automation",
+    description:
+      "Workflow system for journal submissions with a SPECTER2 scope check, editor approvals and a reviewer portal.",
+    longDescription:
+      "Authors upload a manuscript, a scope check combines SPECTER2 similarity with text rules for paper type, and editors approve, override or re-run each stage with an audit log. Reviewers accept and complete assignments in their own portal. The project is in progress: plagiarism checks, classification and email invitations are currently simulated.",
+    tags: ["Python", "FastAPI", "React", "TypeScript", "SPECTER2", "Playwright"],
+    githubUrl: "https://github.com/JohnJomi/Arview",
+    featured: true,
+    status: "in-progress",
+    publishedAt: "2026-11-06",
+  },
+  {
     slug: "eventra",
     categories: ["AI / ML", "Full Stack"],
     title: "Eventra — Intelligent Event Management Platform",
@@ -247,21 +287,6 @@ export const projects: Project[] = [
     publishedAt: "2026-09-05",
   },
   {
-    slug: "support-desk",
-    categories: ["Full Stack"],
-    title: "SupportDesk — Ticket Management System",
-    description:
-      "Full-stack MERN support ticket platform with assignment workflows, customizable statuses, priority levels, department routing, internal notes, ticket merging and audit history.",
-    longDescription:
-      "A comprehensive customer support system built on MongoDB, Express, React and Node.js. Beyond CRUD, it covers agent assignment, configurable ticket statuses, four priority levels, department-based organization, private internal notes, duplicate ticket merging, and a full change history for every ticket, alongside performance tracking for service-quality reporting.",
-    tags: ["React", "Node.js", "Express", "MongoDB", "JavaScript", "REST API"],
-    githubUrl: "https://github.com/JohnJomi/SupportDesk-",
-    caseStudyUrl: "",
-    featured: false,
-    status: "completed",
-    publishedAt: "2026-09-09",
-  },
-  {
     slug: "email-ai-classifier",
     categories: ["AI / ML"],
     title: "Email AI Classifier",
@@ -275,30 +300,6 @@ export const projects: Project[] = [
     featured: false,
     status: "completed",
     publishedAt: "2026-03-30",
-  },
-  {
-    slug: "email-form-collector",
-    categories: ["Full Stack"],
-    title: "Email Form Collector",
-    description:
-      "Form builder that sends surveys through a connected Gmail account via OAuth and collects responses on an authenticated dashboard, with encrypted credentials and rate limiting.",
-    longDescription:
-      "A FastAPI and SQLAlchemy backend with Alembic migrations handles users, forms, fields, campaigns and responses. Security is first-class: password hashing, JWT sessions, encrypted stored credentials, CSRF protection, a sliding-window rate limiter, and server-side answer validation and sanitization. Gmail OAuth drives delivery through a responsive HTML email template, with public unauthenticated endpoints for respondents and a React, TypeScript and Tailwind frontend for the owner. Covered by a 35-test pytest suite.",
-    tags: [
-      "Python",
-      "FastAPI",
-      "SQLAlchemy",
-      "Alembic",
-      "React",
-      "TypeScript",
-      "OAuth 2.0",
-      "Pytest",
-    ],
-    githubUrl: "https://github.com/JohnJomi/PhishingForm",
-    caseStudyUrl: "",
-    featured: false,
-    status: "completed",
-    publishedAt: "2026-09-10",
   },
   {
     slug: "learnsmart",
@@ -351,35 +352,6 @@ export const projects: Project[] = [
     featured: false,
     status: "completed",
     publishedAt: "2026-05-04",
-  },
-  {
-    slug: "stock-price-prediction",
-    categories: ["AI / ML"],
-    title: "Stock Price Prediction with Random Forest",
-    description:
-      "Regression model that predicts stock closing prices from historical Yahoo Finance data using Random Forest, evaluated with MAE, MSE and R² against actual prices.",
-    longDescription:
-      "The workflow covers data preprocessing of Yahoo Finance historical market data, feature engineering over Open, High, Low and Volume, Random Forest Regression training, prediction of the closing price, quantitative evaluation with MAE, MSE and R², and visualization of actual against predicted price series.",
-    tags: ["Python", "Scikit-learn", "Random Forest", "Machine Learning", "Jupyter", "Finance"],
-    githubUrl: "https://github.com/JohnJomi/Stock-Price-Prediction-using-Random-Forest-Regression",
-    caseStudyUrl: "",
-    featured: false,
-    status: "completed",
-    publishedAt: "2026-03-12",
-  },
-  {
-    slug: "ai-chatbot",
-    categories: ["AI / ML"],
-    title: "AI Chatbot",
-    description:
-      "Conversational AI assistant built using modern language models and prompt engineering techniques to provide intelligent responses and workflow assistance.",
-    tags: ["OpenAI API", "Next.js", "Node.js", "LLM", "Prompt Engineering"],
-    githubUrl: "https://github.com/JohnJomi/Chatbot2",
-    caseStudyUrl: "",
-    liveUrl: "",
-    featured: false,
-    status: "in-progress",
-    publishedAt: "2025-12-25",
   },
 ];
 

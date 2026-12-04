@@ -431,63 +431,6 @@ export const caseStudies: Record<string, CaseStudy> = {
     ],
   },
 
-  "support-desk": {
-    summary:
-      "A comprehensive full-stack support ticket management system built on the MERN stack, covering ticket workflows, real-time collaboration, analytics and machine-learning-assisted reporting.",
-    problem:
-      "Support tooling tends to handle the happy path and nothing else. The difficulty is in the edges: two agents editing the same ticket, duplicate reports of one incident, tickets that quietly breach their response window, and managers with no view of where time actually goes.",
-    sections: [
-      {
-        heading: "Core ticket management",
-        bullets: [
-          "Full CRUD with agent assignment and customizable statuses",
-          "Four priority levels and department-based organization",
-          "Complete ticket history tracking every change",
-          "Private internal notes visible only to agents",
-          "Duplicate ticket merging and dependency links between related tickets",
-        ],
-      },
-      {
-        heading: "Advanced workflow",
-        body: "Beyond the basics, the system addresses the operational failure modes that make support tooling frustrating in practice.",
-        bullets: [
-          "Collision detection preventing two agents from editing the same ticket",
-          "WebSocket-based real-time notifications and live updates",
-          "Escalation rules firing automatically against defined conditions",
-          "Auto-close for resolved tickets",
-          "Saved replies with variable substitution, and reusable ticket templates",
-          "File attachments covering images, PDFs and documents",
-          "CSAT surveys with NPS scoring",
-        ],
-      },
-      {
-        heading: "Analytics and reporting",
-        bullets: [
-          "Dashboard metrics with detailed charts and graphs",
-          "Custom dashboards assembled from drag-and-drop widgets",
-          "Generated PDF reports with scheduled email delivery",
-          "Machine-learning predictions and anomaly detection over ticket patterns",
-          "Natural language queries against ticket data",
-        ],
-      },
-      {
-        heading: "Access control",
-        body: "Role-based access separates admin, agent and user capabilities, with both Google OAuth and traditional email and password authentication. Audit logs record user actions across the system.",
-      },
-    ],
-    stack: [
-      {
-        label: "Frontend",
-        items: ["React 18", "Vite", "React Router", "Tailwind CSS", "Recharts", "Socket.io Client"],
-      },
-      {
-        label: "Backend",
-        items: ["Node.js", "Express.js", "Socket.io", "JWT", "Bcrypt", "Multer", "Node-cron"],
-      },
-      { label: "Data & services", items: ["MongoDB", "Mongoose", "Nodemailer", "PDFKit"] },
-    ],
-  },
-
   "email-ai-classifier": {
     summary:
       "An email classification system that uses Google Apps Script and Gemini batch inference to apply hierarchical labels to Gmail automatically, surfaced through a companion Safari extension.",
@@ -513,50 +456,6 @@ export const caseStudies: Record<string, CaseStudy> = {
       { label: "Backend", items: ["Google Apps Script", "Gmail API"] },
       { label: "AI", items: ["Gemini batch classification API"] },
       { label: "Client", items: ["Safari extension", "JavaScript"] },
-    ],
-  },
-
-  "email-form-collector": {
-    summary:
-      "A form builder that sends forms to recipients through a connected Gmail account and collects responses on an authenticated dashboard, with encrypted stored credentials, CSRF protection and rate limiting throughout.",
-    problem:
-      "Sending a form from a generic no-reply address gets it ignored or filtered. Delivering it through the sender's own Gmail account, over OAuth rather than stored passwords, keeps the message in a thread the recipient recognizes — which makes the security of the stored credentials the central design concern.",
-    sections: [
-      {
-        heading: "Security model",
-        body: "Because the application holds delegated access to a user's mailbox, security is treated as a first-class concern rather than a later hardening pass.",
-        bullets: [
-          "Password hashing and JWT session management",
-          "Encrypted storage of connected account credentials",
-          "CSRF protection enforced through a shared dependency",
-          "Sliding-window rate limiter on sensitive endpoints",
-          "Server-side validation and sanitization of every submitted answer",
-          "Gmail access through OAuth, so no account password is ever stored",
-        ],
-      },
-      {
-        heading: "Backend structure",
-        body: "A FastAPI and SQLAlchemy backend models users, forms, fields, campaigns and responses, with Alembic handling migrations. Routers separate authenticated owner endpoints from the public respondent surface, which takes no authentication at all.",
-        table: {
-          headers: ["Router", "Surface"],
-          rows: [
-            ["auth", "Registration, login and session management"],
-            ["forms", "Form CRUD, overview metrics and sending"],
-            ["public", "Unauthenticated respondent endpoints"],
-            ["email_accounts", "Gmail OAuth connection flow"],
-          ],
-        },
-      },
-      {
-        heading: "Delivery and testing",
-        body: "Outgoing mail is rendered through a responsive HTML email template before being sent via the Gmail integration. The backend is covered by a 35-test pytest suite, and the frontend is React with TypeScript and Tailwind, built with Vite.",
-      },
-    ],
-    stack: [
-      { label: "Backend", items: ["FastAPI", "SQLAlchemy", "Alembic", "Python"] },
-      { label: "Frontend", items: ["React", "TypeScript", "Tailwind CSS", "Vite"] },
-      { label: "Security", items: ["JWT", "OAuth 2.0", "CSRF tokens", "Credential encryption"] },
-      { label: "Testing", items: ["Pytest (35 tests)"] },
     ],
   },
 
@@ -661,64 +560,6 @@ export const caseStudies: Record<string, CaseStudy> = {
       { label: "Modelling", items: ["PyTorch", "Python", "FlashAttention"] },
       { label: "Hardware", items: ["Apple Silicon (MPS)", "CPU fallback"] },
       { label: "Datasets", items: ["ARC", "Sudoku", "Maze"] },
-    ],
-  },
-
-  "stock-price-prediction": {
-    summary:
-      "A regression model that predicts stock closing prices from historical Yahoo Finance data using Random Forest, evaluated with MAE, MSE and R² against actual prices.",
-    problem:
-      "Stock price prediction is a regression problem: estimate a continuous closing price from the day's other observable market data. The exercise is as much about honest evaluation as about the model — a plot of predictions against actuals reveals overfitting that a single accuracy figure hides.",
-    sections: [
-      {
-        heading: "Approach",
-        body: "A Random Forest Regressor learns the relationship between intraday market features and the closing price.",
-        table: {
-          headers: ["Role", "Fields"],
-          rows: [
-            ["Features", "Open, High, Low, Volume"],
-            ["Target", "Closing price"],
-          ],
-        },
-      },
-      {
-        heading: "Workflow",
-        bullets: [
-          "Data acquisition from the Yahoo Finance historical dataset",
-          "Preprocessing and feature preparation",
-          "Random Forest Regression training",
-          "Prediction of closing prices on held-out data",
-          "Evaluation with MAE, MSE and R²",
-          "Visualization of actual against predicted price series",
-        ],
-      },
-    ],
-    stack: [
-      { label: "Modelling", items: ["Python", "Scikit-learn", "Random Forest Regression"] },
-      { label: "Analysis", items: ["Jupyter Notebook", "Matplotlib"] },
-      { label: "Data", items: ["Yahoo Finance historical data"] },
-    ],
-  },
-
-  "ai-chatbot": {
-    summary:
-      "A conversational AI assistant built with modern language models and prompt engineering techniques to provide intelligent responses and workflow assistance.",
-    problem:
-      "A general-purpose chat interface is a starting point for exploring how prompt design, conversation state and streaming responses shape the quality of an assistant.",
-    note: "This repository is an early-stage Next.js project and its README is still the default scaffold, so this page describes intent rather than documented implementation. It will be expanded as the project develops.",
-    sections: [
-      {
-        heading: "Direction",
-        bullets: [
-          "Conversational assistant over a modern LLM API",
-          "Prompt engineering for response quality and consistency",
-          "Next.js App Router frontend",
-        ],
-      },
-    ],
-    stack: [
-      { label: "Framework", items: ["Next.js", "TypeScript", "React"] },
-      { label: "AI", items: ["LLM API", "Prompt engineering"] },
     ],
   },
 };
